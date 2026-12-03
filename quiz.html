@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>FestivalSim | Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body class="quiz-page">
+  <nav class="navbar"><div class="container nav-inner">
+    <a class="navbar-brand" href="index.html"><span class="brand-icon"><i class="fa-solid fa-ticket"></i></span>FESTIVAL<span class="brand-highlight">SIM</span></a>
+    <div class="nav-right"><a href="index.html" class="btn-ghost"><i class="fa-solid fa-chart-line"></i><span>Voltar ao simulador</span></a></div>
+  </div></nav>
+  <main class="container quiz-main">
+    <header class="quiz-heading">
+      <div class="section-tag">DESAFIO DE CONHECIMENTOS · MÓDULO P6</div>
+      <h1>Testa o que <span>aprendeste.</span></h1>
+      <p>Responde a 10 perguntas sobre o modelo matemático, a função receita e a otimização do preço dos bilhetes.</p>
+      <div class="quiz-meta"><span><i class="fa-solid fa-layer-group"></i> 10 perguntas por ronda</span><span><i class="fa-solid fa-shuffle"></i> Perguntas variáveis</span><span><i class="fa-solid fa-clock"></i> Sem limite de tempo</span></div>
+    </header>
+
+    <section class="quiz-shell" aria-live="polite">
+      <div id="quizActive">
+        <div class="quiz-topline"><span id="questionCounter">PERGUNTA 1 DE 10</span><span id="scoreCounter">0 PONTOS</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="question-card">
+          <div class="question-kicker"><span id="questionCategory">FUNDAMENTOS</span><span id="questionNumber">01</span></div>
+          <h2 id="questionText">A carregar pergunta...</h2>
+          <div class="answers-grid" id="answersGrid"></div>
+          <div class="feedback" id="feedback" hidden></div>
+          <div class="question-actions"><button class="btn-ghost" id="nextButton" type="button" disabled>Próxima pergunta <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+      </div>
+      <div class="results-screen" id="resultsScreen" hidden>
+        <div class="result-emblem"><i class="fa-solid fa-trophy"></i></div>
+        <div class="section-tag">RONDA CONCLUÍDA</div>
+        <h2 id="finalTitle">Bom trabalho!</h2>
+        <p id="finalMessage"></p>
+        <div class="score-panel"><strong id="finalScore">0/10</strong><span>respostas certas</span><div class="final-progress"><div id="finalProgressFill"></div></div><small id="finalPercent">0% de aproveitamento</small></div>
+        <div class="results-actions"><button class="btn-primary-custom" id="restartButton" type="button">Jogar novamente <i class="fa-solid fa-rotate-right"></i></button><a class="btn-ghost" href="index.html"><i class="fa-solid fa-chart-line"></i> Voltar ao simulador</a></div>
+        <p class="fresh-note"><i class="fa-solid fa-shuffle"></i> A próxima ronda terá um novo conjunto de perguntas.</p>
+      </div>
+    </section>
+    <p class="quiz-footnote"><i class="fa-solid fa-circle-info"></i> O banco contém 24 perguntas. Cada ronda seleciona 10 e evita repetir as perguntas da ronda imediatamente anterior.</p>
+  </main>
+  <footer><div class="container footer-content"><div><strong>FESTIVAL<span class="brand-highlight">SIM</span></strong><p>Projeto de Matemática · Módulo P6</p></div><span>Aprender também é experimentar.</span></div></footer>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
