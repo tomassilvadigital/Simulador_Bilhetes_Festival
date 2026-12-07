@@ -3,116 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="FestivalSim — simulador matemático de otimização da receita de bilhetes.">
-  <title>FestivalSim | Simulador Matemático</title>
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="FESTIVALSIM — simulador interativo de otimização do preço dos bilhetes de um festival. Projeto de Matemática, Módulo P6.">
+  <title>FESTIVALSIM — Otimização da receita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a class="navbar-brand" href="#inicio" aria-label="FestivalSim início">
-        <span class="brand-icon"><i class="fa-solid fa-ticket"></i></span>
-        FESTIVAL<span class="brand-highlight">SIM</span>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <nav class="navbar navbar-expand-lg fs-nav">
+    <div class="container">
+      <a class="navbar-brand fs-brand" href="#inicio" aria-label="FESTIVALSIM — início">
+        <span class="brand-mark"><i class="fa-solid fa-ticket"></i></span>
+        FESTIVAL<span>SIM</span>
       </a>
-      <div class="nav-right">
-        <a href="quiz.html" class="btn-ghost quiz-nav-link"><i class="fa-solid fa-circle-question"></i><span>Quiz</span></a>
-        <span class="status-pill"><span class="status-dot"></span> SIMULADOR MATEMÁTICO</span>
-        <button class="btn-ghost" id="presentationBtn" type="button"><i class="fa-solid fa-expand"></i><span>Modo apresentação</span></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="navbar-nav ms-auto align-items-lg-center">
+          <a class="nav-link" href="#projeto">O projeto</a>
+          <a class="nav-link" href="#simulador">Simulador</a>
+          <a class="nav-link" href="#graficos">Gráficos</a>
+          <a class="nav-link" href="#matematica">Matemática</a>
+          <a class="nav-link" href="quiz.html"><i class="fa-solid fa-circle-question me-1"></i> Quiz</a>
+          <button class="btn btn-nav ms-lg-3" id="presentationBtn" type="button"><i class="fa-solid fa-expand me-2"></i>Modo apresentação</button>
+        </div>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="inicio">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> MATEMÁTICA · MÓDULO P6</div>
-        <h1>O preço certo.<br><span>A receita máxima.</span></h1>
-        <p>Explora a relação entre o preço dos bilhetes, a procura e a receita total. Ajusta o preço e descobre matematicamente qual é a melhor estratégia para o festival.</p>
-        <a class="btn-primary-custom" href="#simulador">Explorar simulador <i class="fa-solid fa-arrow-down"></i></a>
+    <div class="hero-grid"></div>
+    <div class="container hero-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="eyebrow"><span class="live-dot"></span> MATEMÁTICA <span class="eyebrow-sep">/</span> MÓDULO P6</div>
+          <h1>Descobre o preço.<br><span>Maximiza a receita.</span></h1>
+          <p class="hero-lead">Uma experiência interativa para perceber como o preço dos bilhetes influencia a procura e encontrar, através da matemática, o valor que gera a maior receita.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary-glow" href="#simulador">Começar simulação <i class="fa-solid fa-arrow-right ms-2"></i></a>
+            <a class="btn btn-outline-light-custom" href="#matematica"><i class="fa-solid fa-function me-2"></i>Explorar o modelo</a>
+          </div>
+          <div class="hero-proof"><span><i class="fa-solid fa-check"></i> Modelo matemático definido</span><span><i class="fa-solid fa-chart-line"></i> Resultados em tempo real</span></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-visual">
+            <div class="visual-glow"></div>
+            <div class="floating-label label-top"><i class="fa-solid fa-chart-simple"></i> Otimização em tempo real</div>
+            <div class="ticket-art">
+              <div class="ticket-top"><span class="ticket-brand">FESTIVALSIM</span><i class="fa-solid fa-star"></i></div>
+              <div class="ticket-main"><small>PREÇO ÓTIMO</small><strong>30<span>€</span></strong><div class="ticket-line"></div><div class="ticket-bottom"><span>3 000 BILHETES</span><span>90 000 €</span></div></div>
+              <div class="ticket-stub"><i class="fa-solid fa-qrcode"></i><span>SIMULAÇÃO P6</span></div>
+            </div>
+            <div class="floating-label label-bottom"><span class="mini-pulse"></span> Receita máxima identificada</div>
+            <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div>
+          </div>
+        </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-        <div class="visual-ticket"><i class="fa-solid fa-ticket"></i><div><span>FESTIVAL</span><br><b>SIM 2026</b></div><small>ADMIT ONE</small></div>
-        <div class="visual-chip chip-top"><i class="fa-solid fa-chart-line"></i> Receita em tempo real</div>
-        <div class="visual-chip chip-bottom"><i class="fa-solid fa-bullseye"></i> Otimização matemática</div>
+      <div class="hero-stats row g-3">
+        <div class="col-4"><div class="hero-stat"><span>PREÇO INICIAL</span><strong>20 €</strong></div></div>
+        <div class="col-4"><div class="hero-stat"><span>PROCURA INICIAL</span><strong>4 000</strong></div></div>
+        <div class="col-4"><div class="hero-stat"><span>RECEITA MÁXIMA</span><strong>90 000 €</strong></div></div>
       </div>
     </div>
   </header>
 
-  <main class="container main-container">
-    <section class="section-block" id="simulador">
+  <main id="conteudo" class="container">
+    <section class="section-block intro-section reveal" id="projeto">
       <div class="section-heading">
-        <div><div class="section-tag">01 / SIMULAÇÃO INTERATIVA</div><h2>Experimenta diferentes preços</h2><p>Move o controlo deslizante para observar como os resultados se alteram.</p></div>
+        <div><div class="section-kicker">01 — ENQUADRAMENTO</div><h2>Um problema real.<br><span>Uma solução matemática.</span></h2></div>
+        <p>Definir o preço de um bilhete é uma decisão importante. Um preço mais elevado aumenta o valor de cada venda, mas pode reduzir o número de pessoas interessadas.</p>
       </div>
-      <div class="simulator-card">
-        <div class="control-topline">
-          <div><label for="priceSlider">Preço do bilhete</label><p class="helper-text">Cada aumento de 1 € reduz a procura em 100 bilhetes.</p></div>
-          <div class="price-display"><span id="priceValue">30</span><span class="euro">€</span></div>
+      <div class="row g-3 objective-grid">
+        <div class="col-md-4"><article class="info-card"><div class="icon-box purple"><i class="fa-solid fa-bullseye"></i></div><h3>Objetivo principal</h3><p>Determinar o preço de bilhete que permite obter a maior receita possível, de acordo com o modelo estudado.</p></article></div>
+        <div class="col-md-4"><article class="info-card"><div class="icon-box blue"><i class="fa-solid fa-chart-line"></i></div><h3>Analisar relações</h3><p>Compreender como a alteração do preço influencia a quantidade de bilhetes procurada e a receita total.</p></article></div>
+        <div class="col-md-4"><article class="info-card"><div class="icon-box mint"><i class="fa-solid fa-calculator"></i></div><h3>Aplicar derivadas</h3><p>Utilizar a derivada da função receita para identificar e justificar matematicamente o valor máximo.</p></article></div>
+      </div>
+      <div class="problem-panel">
+        <div class="problem-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div><span class="mini-kicker">O DESAFIO</span><h3>Será que aumentar o preço significa sempre ganhar mais?</h3><p>O simulador permite testar diferentes preços e observar o equilíbrio entre o valor do bilhete e a quantidade vendida. O objetivo é encontrar o ponto em que a receita total é máxima.</p></div>
+      </div>
+    </section>
+
+    <section class="section-block reveal" id="simulador">
+      <div class="section-heading">
+        <div><div class="section-kicker">02 — LABORATÓRIO INTERATIVO</div><h2>Constrói o teu cenário.</h2><p>Altera o preço do bilhete e acompanha instantaneamente o impacto nos resultados.</p></div>
+        <div class="section-side-note"><span class="live-dot"></span> CÁLCULO EM TEMPO REAL</div>
+      </div>
+      <div class="simulator-layout">
+        <div class="simulator-panel glass-panel">
+          <div class="panel-top"><div><span class="mini-kicker">CONTROLO DO CENÁRIO</span><h3>Preço do bilhete</h3></div><span class="control-icon"><i class="fa-solid fa-sliders"></i></span></div>
+          <div class="price-entry"><label for="priceInput">Preço selecionado</label><div class="input-price-wrap"><input id="priceInput" type="number" min="20" max="60" step="1" value="30" inputmode="numeric" aria-describedby="priceHelp"><span>€</span></div></div>
+          <input id="priceSlider" class="price-slider" type="range" min="20" max="60" step="1" value="30" aria-label="Ajustar preço do bilhete entre 20 e 60 euros">
+          <div class="range-labels"><span>20 € <small>Inicial</small></span><span>60 € <small>Limite do simulador</small></span></div>
+          <p id="priceHelp" class="field-help">Por cada euro adicional, o modelo prevê menos 100 bilhetes vendidos.</p>
+          <div class="quick-prices"><span>EXPERIMENTA</span><button type="button" data-price="20">20 €</button><button type="button" data-price="25">25 €</button><button type="button" data-price="30" class="quick-optimal">30 € <i class="fa-solid fa-star"></i></button><button type="button" data-price="40">40 €</button><button type="button" data-price="50">50 €</button></div>
+          <button class="btn btn-reset w-100" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left me-2"></i>Repor valores iniciais</button>
         </div>
-        <input id="priceSlider" type="range" min="20" max="60" step="1" value="30" aria-label="Preço do bilhete">
-        <div class="range-labels"><span>20 € · Preço inicial</span><span>60 € · Preço máximo</span></div>
-        <div class="slider-hint"><i class="fa-solid fa-lightbulb"></i> Experimenta valores abaixo e acima de 30 € para comparar a receita.</div>
-        <div class="divider"></div>
-        <div class="results-grid">
-          <article class="result-card"><div class="result-icon purple"><i class="fa-solid fa-ticket"></i></div><span class="result-label">Preço por bilhete</span><h3 id="resultPrice">30 €</h3><small>Valor selecionado</small></article>
-          <article class="result-card"><div class="result-icon blue"><i class="fa-solid fa-users"></i></div><span class="result-label">Bilhetes vendidos</span><h3 id="resultTickets">3 000</h3><small>Procura estimada</small></article>
-          <article class="result-card"><div class="result-icon green"><i class="fa-solid fa-euro-sign"></i></div><span class="result-label">Receita total</span><h3 id="resultRevenue">90 000 €</h3><small>Preço × quantidade</small></article>
-        </div>
-        <div class="optimal-banner" id="optimalBanner">
-          <div class="banner-icon"><i class="fa-solid fa-trophy"></i></div>
-          <div><strong id="bannerTitle">Encontraste o preço ótimo!</strong><p id="bannerText">A receita é máxima quando o bilhete custa 30 €.</p></div>
-          <span class="banner-state" id="bannerState">ÓTIMO</span>
+        <div class="results-panel glass-panel">
+          <div class="panel-top"><div><span class="mini-kicker">RESULTADOS DO MODELO</span><h3>O impacto da tua escolha</h3></div><span class="result-live"><span class="live-dot"></span> ATUALIZADO</span></div>
+          <div class="metrics-grid">
+            <article class="metric-card"><div class="metric-head"><span>Preço por bilhete</span><i class="fa-solid fa-tag"></i></div><strong id="resultPrice">30 €</strong><small>Valor selecionado</small></article>
+            <article class="metric-card"><div class="metric-head"><span>Bilhetes vendidos</span><i class="fa-solid fa-ticket"></i></div><strong id="resultTickets">3 000</strong><small>Quantidade estimada</small></article>
+            <article class="metric-card metric-revenue"><div class="metric-head"><span>Receita total</span><i class="fa-solid fa-coins"></i></div><strong id="resultRevenue">90 000 €</strong><small>Preço × quantidade</small></article>
+            <article class="metric-card"><div class="metric-head"><span>Receita máxima atingida</span><i class="fa-solid fa-gauge-high"></i></div><strong id="resultPercent">100%</strong><small>Face aos 90 000 €</small></article>
+          </div>
+          <div class="max-comparison"><div class="comparison-line"><span>Comparação com o máximo</span><strong id="differenceText">Receita máxima alcançada</strong></div><div class="max-track"><div id="maxProgress" class="max-progress" style="width:100%"></div></div><div class="track-labels"><span>0 €</span><span>90 000 €</span></div></div>
+          <div class="status-banner optimal" id="statusBanner" aria-live="polite"><div class="status-symbol"><i class="fa-solid fa-trophy"></i></div><div><strong id="statusTitle">Preço ótimo encontrado</strong><p id="statusDescription">Aos 30 €, o modelo prevê 3 000 bilhetes e uma receita de 90 000 €.</p></div><span id="statusTag" class="status-tag">ÓTIMO</span></div>
         </div>
       </div>
+      <div class="scenario-strip"><div><span class="mini-kicker">REFERÊNCIA DO MODELO</span><strong>O cenário ótimo mantém-se fixo.</strong></div><div class="scenario-ref"><span>Preço <b>30 €</b></span><span>Quantidade <b>3 000</b></span><span>Receita <b>90 000 €</b></span></div></div>
     </section>
 
-    <section class="section-block">
-      <div class="section-heading"><div><div class="section-tag">02 / COMPARAÇÃO</div><h2>Três cenários, três resultados</h2><p>Compara o preço inicial, a tua simulação e o preço matematicamente ótimo.</p></div></div>
-      <div class="comparison-grid">
-        <article class="comparison-card"><div class="comparison-label">CENÁRIO INICIAL <i class="fa-solid fa-flag"></i></div><div class="comparison-price">20 €</div><p class="comparison-caption">Preço de partida</p><div class="comparison-divider"></div><div class="comparison-data"><span>Bilhetes</span><strong>4 000</strong></div><div class="comparison-data"><span>Receita</span><strong>80 000 €</strong></div><span class="scenario-note">Ponto de referência</span></article>
-        <article class="comparison-card selected-scenario" id="selectedScenario"><div class="comparison-label">A TUA SIMULAÇÃO <i class="fa-solid fa-sliders"></i></div><div class="comparison-price" id="comparisonPrice">30 €</div><p class="comparison-caption">Valor selecionado</p><div class="comparison-divider"></div><div class="comparison-data"><span>Bilhetes</span><strong id="comparisonTickets">3 000</strong></div><div class="comparison-data"><span>Receita</span><strong id="comparisonRevenue">90 000 €</strong></div><span class="scenario-note" id="comparisonNote">Ajusta o preço no simulador</span></article>
-        <article class="comparison-card optimal-scenario"><div class="comparison-label">CENÁRIO ÓTIMO <i class="fa-solid fa-crown"></i></div><div class="comparison-price">30 €</div><p class="comparison-caption">Preço que maximiza a receita</p><div class="comparison-divider"></div><div class="comparison-data"><span>Bilhetes</span><strong>3 000</strong></div><div class="comparison-data"><span>Receita</span><strong>90 000 €</strong></div><span class="scenario-note">Máximo da função receita</span></article>
+    <section class="section-block reveal" id="graficos">
+      <div class="section-heading"><div><div class="section-kicker">03 — ANÁLISE VISUAL</div><h2>Os dados contam a história.</h2><p>Observa a evolução da procura e da receita ao longo dos preços disponíveis no simulador.</p></div><div class="chart-legend-note"><span class="legend-dot purple-dot"></span> Curva do modelo <span class="legend-dot mint-dot"></span> Cenário selecionado</div></div>
+      <div class="row g-3">
+        <div class="col-lg-6"><article class="chart-panel glass-panel"><div class="chart-heading"><div><span class="mini-kicker">FUNÇÃO QUANTIDADE</span><h3>Procura estimada</h3><p>Q(x) = 4000 − 100x</p></div><span class="chart-icon purple"><i class="fa-solid fa-users"></i></span></div><div class="chart-wrap"><canvas id="quantityChart" role="img" aria-label="Gráfico da quantidade de bilhetes em função do preço"></canvas></div><div class="chart-foot"><span><i class="fa-solid fa-circle-info"></i> A quantidade diminui à medida que o preço aumenta.</span><strong id="quantityChartValue">3 000 bilhetes</strong></div></article></div>
+        <div class="col-lg-6"><article class="chart-panel glass-panel"><div class="chart-heading"><div><span class="mini-kicker">FUNÇÃO RECEITA</span><h3>Receita total</h3><p>R(x) = −100x² + 2000x + 80000</p></div><span class="chart-icon blue"><i class="fa-solid fa-chart-area"></i></span></div><div class="chart-wrap"><canvas id="revenueChart" role="img" aria-label="Gráfico da receita em função do preço, com o máximo destacado"></canvas></div><div class="chart-foot"><span><i class="fa-solid fa-circle-info"></i> O vértice identifica o máximo da função receita.</span><strong id="revenueChartValue">90 000 €</strong></div></article></div>
       </div>
     </section>
 
-    <section class="section-block">
-      <div class="section-heading"><div><div class="section-tag">03 / REPRESENTAÇÃO GRÁFICA</div><h2>Visualiza a relação entre as variáveis</h2><p>Os gráficos representam a procura e a receita em função do preço.</p></div></div>
-      <div class="charts-grid">
-        <article class="chart-card"><div class="chart-header"><div><h3>Quantidade de bilhetes</h3><p>Como varia a procura com o preço?</p></div><span class="chart-badge purple-badge">PROCURA</span></div><div class="chart-container"><canvas id="quantityChart" aria-label="Gráfico da quantidade de bilhetes"></canvas></div><div class="chart-insight"><i class="fa-solid fa-circle-info"></i> Quanto maior o preço, menor é a quantidade procurada.</div></article>
-        <article class="chart-card"><div class="chart-header"><div><h3>Receita total</h3><p>Em que preço se obtém a maior receita?</p></div><span class="chart-badge blue-badge">RECEITA</span></div><div class="chart-container"><canvas id="revenueChart" aria-label="Gráfico da receita total"></canvas></div><div class="chart-insight"><i class="fa-solid fa-circle-info"></i> O vértice da parábola identifica a receita máxima.</div></article>
+    <section class="section-block reveal" id="matematica">
+      <div class="section-heading"><div><div class="section-kicker">04 — FUNDAMENTAÇÃO MATEMÁTICA</div><h2>Da expressão ao máximo.</h2><p>O modelo traduz a relação entre o preço, a quantidade vendida e a receita obtida.</p></div></div>
+      <div class="math-intro glass-panel"><div><span class="mini-kicker">VARIÁVEL INDEPENDENTE</span><h3>O que representa <em>x</em>?</h3><p>A variável <strong>x</strong> representa o aumento, em euros, relativamente ao preço inicial de 20 €. Assim, o preço final é 20 + x.</p></div><div class="variable-equation">x = aumento<br><span>do preço (€)</span></div></div>
+      <div class="formula-grid">
+        <article class="formula-card"><span class="formula-number">01</span><span class="mini-kicker">FUNÇÃO PREÇO</span><div class="formula">P(x) = 20 + x</div><p>Ao preço inicial de 20 € adiciona-se o aumento x.</p></article>
+        <article class="formula-card"><span class="formula-number">02</span><span class="mini-kicker">FUNÇÃO QUANTIDADE</span><div class="formula">Q(x) = 4000 − 100x</div><p>Por cada euro adicional, a quantidade diminui em 100 bilhetes.</p></article>
+        <article class="formula-card formula-featured"><span class="formula-number">03</span><span class="mini-kicker">FUNÇÃO RECEITA</span><div class="formula">R(x) = (20 + x)(4000 − 100x)</div><p>A receita resulta do produto entre o preço e a quantidade vendida.</p></article>
+      </div>
+      <div class="derivative-panel glass-panel">
+        <div class="derivative-copy"><span class="mini-kicker">OTIMIZAÇÃO COM DERIVADAS</span><h3>Como encontramos o valor máximo?</h3><div class="equation-stack"><p>R(x) = −100x² + 2000x + 80000</p><p>R'(x) = −200x + 2000</p><p class="equation-highlight">R'(x) = 0 ⇔ −200x + 2000 = 0 ⇔ <strong>x = 10</strong></p></div><p>Como o coeficiente de x² é negativo, a parábola tem concavidade voltada para baixo. O ponto crítico corresponde ao máximo da função receita.</p></div>
+        <div class="derivative-visual"><div class="derivative-icon"><i class="fa-solid fa-function"></i></div><span>RESULTADO DA OTIMIZAÇÃO</span><strong>x = 10</strong><small>euros de aumento</small><div class="derivative-arrow"><i class="fa-solid fa-arrow-down"></i></div><div class="derivative-answer">Preço ótimo: <b>30 €</b></div></div>
+      </div>
+      <div class="answer-grid">
+        <div><span class="mini-kicker">PREÇO ÓTIMO</span><strong>30 €</strong></div>
+        <div><span class="mini-kicker">QUANTIDADE</span><strong>3 000</strong></div>
+        <div><span class="mini-kicker">RECEITA MÁXIMA</span><strong>90 000 €</strong></div>
       </div>
     </section>
 
-    <section class="section-block">
-      <div class="section-heading"><div><div class="section-tag">04 / MODELO MATEMÁTICO</div><h2>Como construímos a função?</h2><p>Definimos uma variável para representar o aumento do preço relativamente ao valor inicial.</p></div></div>
-      <div class="math-grid">
-        <article class="math-card"><div class="math-index">01</div><div><span class="math-label">VARIÁVEL</span><h3>x = aumento do preço (em euros)</h3><p>O preço inicial é 20 €. Assim, o preço final de cada bilhete é dado por 20 + x.</p></div></article>
-        <article class="math-card"><div class="math-index">02</div><div><span class="math-label">PREÇO</span><h3>P(x) = 20 + x</h3><p>O preço aumenta um euro por cada unidade de x.</p></div></article>
-        <article class="math-card"><div class="math-index">03</div><div><span class="math-label">QUANTIDADE</span><h3>Q(x) = 4000 − 100x</h3><p>Começamos com 4 000 bilhetes e perdemos 100 vendas por cada euro de aumento.</p></div></article>
-        <article class="math-card highlight-math"><div class="math-index">04</div><div><span class="math-label">FUNÇÃO RECEITA</span><h3>R(x) = (20 + x)(4000 − 100x)</h3><p>A receita resulta da multiplicação do preço pela quantidade vendida.</p></div></article>
-      </div>
-      <div class="derivative-panel">
-        <div><span class="math-label">DERIVADA E MÁXIMO</span><h3>Encontrar o ponto de receita máxima</h3><p class="derivative-equation">R(x) = −100x² + 2000x + 80000</p><p class="derivative-equation">R'(x) = −200x <span>+</span> 2000</p><p class="derivative-result">R'(x) = 0 ⇔ −200x + 2000 = 0 ⇔ <strong>x = 10</strong></p><p class="derivative-result">Logo, o preço ótimo é 20 + 10 = <strong>30 €</strong>.</p></div>
-        <i class="fa-solid fa-square-root-variable derivative-icon" aria-hidden="true"></i>
-      </div>
+    <section class="section-block reveal conclusion-section">
+      <div class="conclusion-orb"></div><div class="section-kicker">05 — CONCLUSÃO</div>
+      <h2>O equilíbrio está nos <span>30 €.</span></h2>
+      <p>De acordo com o modelo matemático, o preço de 30 € permite obter a receita máxima de 90 000 €, com uma estimativa de 3 000 bilhetes vendidos. A análise mostra que aumentar o preço não significa necessariamente aumentar a receita: é necessário considerar também a redução da procura.</p>
+      <a href="quiz.html" class="btn btn-primary-glow">Testar conhecimentos <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      <div class="conclusion-foot"><span><i class="fa-solid fa-circle-info"></i> Modelo matemático simplificado, sem consideração de custos ou fatores externos.</span></div>
     </section>
-
-    <section class="section-block conclusion-section">
-      <div class="section-tag">05 / CONCLUSÃO</div>
-      <h2>O melhor preço é <span>30 €</span>.</h2>
-      <p>De acordo com o modelo matemático, vender cada bilhete a 30 € permite alcançar uma receita máxima de 90 000 €, com uma estimativa de 3 000 bilhetes vendidos.</p>
-      <div class="conclusion-metrics"><div><small>PREÇO ÓTIMO</small><strong>30 €</strong></div><div><small>BILHETES</small><strong>3 000</strong></div><div><small>RECEITA MÁXIMA</small><strong>90 000 €</strong></div></div>
-    </section>
-    <p class="model-disclaimer"><i class="fa-solid fa-circle-info"></i> Este simulador utiliza um modelo matemático simplificado e não considera outros custos ou fatores externos.</p>
   </main>
 
-  <footer><div class="container footer-content"><div><strong>FESTIVAL<span class="brand-highlight">SIM</span></strong><p>Projeto de Matemática · Módulo P6</p></div><span>Desenvolvido por Tomás, João, David e Gabriel</span></div></footer>
+  <footer class="fs-footer">
+    <div class="container footer-main"><a class="fs-brand" href="#inicio"><span class="brand-mark"><i class="fa-solid fa-ticket"></i></span> FESTIVAL<span>SIM</span></a><p>Projeto de Matemática · Módulo P6</p><div class="footer-authors"><span>DESENVOLVIDO POR</span><strong>Tomás <i>·</i> João <i>·</i> David <i>·</i> Gabriel</strong></div></div>
+    <div class="container footer-bottom"><span>FESTIVALSIM © <span id="currentYear">2026</span></span><a href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up ms-1"></i></a></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="js/script.js"></script>
 </body>
